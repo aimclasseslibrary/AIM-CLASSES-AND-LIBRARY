@@ -1,0 +1,6 @@
+{
+  "name": "AIM CLASSES AND LIBRARY",
+  "description": "AIM Classes and Library — comprehensive Indian EdTech learning platform with live classes, recorded lectures, batches, study notes, DPP, online MCQ tests, rankings, doubt solving, and Razorpay checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

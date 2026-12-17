@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">AIM क्लासेस एंड लाइब्रेरी</string>
+    <string name="brand_full_name">AIM क्लासेस एंड लाइब्रेरी</string>
+    <string name="brand_tagline">भविष्य के टॉपर्स का निर्माण • लाइव और लाइब्रेरी</string>
+    <string name="sign_in_google">Google से साइन इन करें</string>
+    <string name="student_portal">छात्र पोर्टल</string>
+    <string name="teacher_portal">शिक्षक लॉगिन</string>
+    <string name="super_admin_portal">सुपर एडमिन</string>
+</resources>

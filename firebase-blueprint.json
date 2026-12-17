@@ -1,0 +1,510 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and role metadata for Student, Teacher, and Super Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher", "super_admin"] },
+        "targetExam": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "photoUrl": { "type": "string" },
+        "totalPoints": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "role", "targetExam", "preferredLanguage", "totalPoints", "streakDays", "createdAt", "updatedAt"]
+    },
+    "RoleGrant": {
+      "title": "RoleGrant",
+      "description": "Trusted role document granting teacher or super_admin access.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "grantedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "grantedBy", "createdAt"]
+    },
+    "TeacherRequest": {
+      "title": "TeacherRequest",
+      "description": "Educator verification application submitted from the Teacher Login Portal.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "qualification": { "type": "string" },
+        "experienceYears": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "subject", "qualification", "experienceYears", "status", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "EdTech course and batch catalog entry (free or paid).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "category": { "type": "string" },
+        "batchName": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "originalPriceInr": { "type": "integer" },
+        "freeCourse": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "language": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "rating": { "type": "number" },
+        "enrolledCount": { "type": "integer" },
+        "thumbnailType": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "titleHi", "subtitle", "category", "batchName", "teacherId", "teacherName", "priceInr", "originalPriceInr", "freeCourse", "published", "language", "durationLabel", "rating", "enrolledCount", "thumbnailType", "description", "createdAt", "updatedAt"]
+    },
+    "CourseLesson": {
+      "title": "CourseLesson",
+      "description": "Chapter-wise recorded video lecture, PDF notes, or DPP assignment with provider metadata.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "chapterNumber": { "type": "integer" },
+        "chapterTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "lessonType": { "type": "string", "enum": ["video", "pdf_note", "dpp"] },
+        "videoUrl": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "freePreview": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "videoProvider": { "type": "string" },
+        "providerPlaybackId": { "type": "string" },
+        "processingStatus": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "teacherId", "chapterNumber", "chapterTitle", "title", "lessonType", "videoUrl", "pdfUrl", "durationMinutes", "freePreview", "published", "createdAt", "updatedAt"]
+    },
+    "LiveClass": {
+      "title": "LiveClass",
+      "description": "Scheduled or currently streaming live online class with provider adapter metadata.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "scheduledAtLabel": { "type": "string" },
+        "streamUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["live", "upcoming", "ended"] },
+        "provider": { "type": "string", "enum": ["hls", "agora", "zoom"] },
+        "channelName": { "type": "string" },
+        "recordingUrl": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "title", "teacherId", "teacherName", "scheduledAtLabel", "streamUrl", "status", "published", "createdAt", "updatedAt"]
+    },
+    "OnlineTest": {
+      "title": "OnlineTest",
+      "description": "MCQ test or Mock Test Series metadata.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "testType": { "type": "string", "enum": ["mcq_practice", "mock_series", "dpp_quiz"] },
+        "teacherId": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "totalMarks": { "type": "integer" },
+        "questionCount": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "title", "category", "testType", "teacherId", "durationMinutes", "totalMarks", "questionCount", "published", "createdAt", "updatedAt"]
+    },
+    "TestQuestion": {
+      "title": "TestQuestion",
+      "description": "MCQ question belonging to an OnlineTest.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "questionNumber": { "type": "integer" },
+        "prompt": { "type": "string" },
+        "optionA": { "type": "string" },
+        "optionB": { "type": "string" },
+        "optionC": { "type": "string" },
+        "optionD": { "type": "string" },
+        "correctIndex": { "type": "integer" },
+        "marks": { "type": "integer" },
+        "negativeMarks": { "type": "number" },
+        "explanation": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "teacherId", "questionNumber", "prompt", "optionA", "optionB", "optionC", "optionD", "correctIndex", "marks", "negativeMarks", "explanation", "published", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart course entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "batchName": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "courseTitle", "batchName", "priceInr", "createdAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved course in student wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "batchName": { "type": "string" },
+        "priceInr": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "courseTitle", "batchName", "priceInr", "createdAt"]
+    },
+    "VideoProgress": {
+      "title": "VideoProgress",
+      "description": "Resume-watching playback checkpoint for recorded video lectures.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "positionSeconds": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "lessonId", "positionSeconds", "durationSeconds", "completed", "updatedAt"]
+    },
+    "FcmTokenRecord": {
+      "title": "FcmTokenRecord",
+      "description": "Device FCM push notification registration token.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "token": { "type": "string" },
+        "platform": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "token", "platform", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student course enrollment, lesson completion progress, and certificate status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "batchName": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["FREE", "PAID"] },
+        "orderId": { "type": "string" },
+        "amountPaidInr": { "type": "integer" },
+        "completedLessonIds": { "type": "array" },
+        "progressPercent": { "type": "integer" },
+        "certificateIssued": { "type": "boolean" },
+        "certificateCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "courseTitle", "batchName", "paymentStatus", "orderId", "amountPaidInr", "completedLessonIds", "progressPercent", "certificateIssued", "certificateCode", "createdAt", "updatedAt"]
+    },
+    "PurchaseOrder": {
+      "title": "PurchaseOrder",
+      "description": "Razorpay purchase order and transaction history record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseIds": { "type": "array" },
+        "courseTitles": { "type": "array" },
+        "amountInr": { "type": "integer" },
+        "couponCode": { "type": "string" },
+        "discountInr": { "type": "integer" },
+        "environment": { "type": "string" },
+        "razorpayOrderId": { "type": "string" },
+        "razorpayPaymentId": { "type": "string" },
+        "status": { "type": "string", "enum": ["CREATED", "PAID", "FAILED", "FREE_ENROLLED", "REFUNDED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseIds", "courseTitles", "amountInr", "razorpayOrderId", "razorpayPaymentId", "status", "createdAt", "updatedAt"]
+    },
+    "CourseBundle": {
+      "title": "CourseBundle",
+      "description": "Multi-course combo bundle with bundled pricing.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "courseIds": { "type": "array" },
+        "courseTitles": { "type": "array" },
+        "priceInr": { "type": "integer" },
+        "originalPriceInr": { "type": "integer" },
+        "teacherId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "courseIds", "courseTitles", "priceInr", "originalPriceInr", "teacherId", "published", "createdAt", "updatedAt"]
+    },
+    "CouponCode": {
+      "title": "CouponCode",
+      "description": "Discount coupon code for paid course checkout.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "maxDiscountInr": { "type": "integer" },
+        "minOrderInr": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "maxDiscountInr", "minOrderInr", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Teacher-published homework assignment with reference PDF.",
+      "type": "object",
+      "properties": {
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "instructions": { "type": "string" },
+        "attachmentUrl": { "type": "string" },
+        "dueDateLabel": { "type": "string" },
+        "maxMarks": { "type": "integer" },
+        "teacherId": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["courseId", "courseTitle", "title", "instructions", "attachmentUrl", "dueDateLabel", "maxMarks", "teacherId", "published", "createdAt", "updatedAt"]
+    },
+    "AssignmentSubmission": {
+      "title": "AssignmentSubmission",
+      "description": "Student PDF/image submission and faculty grading record.",
+      "type": "object",
+      "properties": {
+        "assignmentId": { "type": "string" },
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "score": { "type": "integer" },
+        "feedback": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assignmentId", "userId", "studentName", "fileUrl", "notes", "status", "score", "feedback", "createdAt", "updatedAt"]
+    },
+    "LiveAttendance": {
+      "title": "LiveAttendance",
+      "description": "Student/Host join attendance record for a live class.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "liveClassId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "role": { "type": "string" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "liveClassId", "studentName", "role", "joinedAt"]
+    },
+    "RefundRequest": {
+      "title": "RefundRequest",
+      "description": "Student refund request reviewed by Super Admin via Razorpay Refund API.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "razorpayOrderId": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["REQUESTED", "APPROVED", "PROCESSED", "REJECTED"] },
+        "refundReferenceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderId", "razorpayOrderId", "amountInr", "reason", "status", "refundReferenceId", "createdAt", "updatedAt"]
+    },
+    "IntegrationConfig": {
+      "title": "IntegrationConfig",
+      "description": "Non-secret integration toggle, active provider, and environment settings managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "providerName": { "type": "string" },
+        "environmentMode": { "type": "string", "enum": ["test", "live"] },
+        "notes": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["providerId", "enabled", "providerName", "environmentMode", "notes", "updatedBy", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Security and admin audit trail event.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "targetPath": { "type": "string" },
+        "summary": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorRole", "action", "targetPath", "summary", "status", "createdAt"]
+    },
+    "ErrorLog": {
+      "title": "ErrorLog",
+      "description": "Client and integration error log entry visible to Super Admin.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string" },
+        "source": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "source", "message", "createdAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Automated MCQ test evaluation result for a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "score": { "type": "number" },
+        "totalMarks": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "wrongCount": { "type": "integer" },
+        "unansweredCount": { "type": "integer" },
+        "accuracyPercent": { "type": "integer" },
+        "timeTakenSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "testId", "testTitle", "score", "totalMarks", "correctCount", "wrongCount", "unansweredCount", "accuracyPercent", "timeTakenSeconds", "createdAt"]
+    },
+    "StudentRanking": {
+      "title": "StudentRanking",
+      "description": "PII-free student performance and ranking leaderboard entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "targetExam": { "type": "string" },
+        "totalPoints": { "type": "integer" },
+        "testsCompleted": { "type": "integer" },
+        "bestAccuracy": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "targetExam", "totalPoints", "testsCompleted", "bestAccuracy", "active", "updatedAt"]
+    },
+    "DoubtTicket": {
+      "title": "DoubtTicket",
+      "description": "Student academic doubt or support ticket with educator reply.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "subject": { "type": "string" },
+        "question": { "type": "string" },
+        "replyText": { "type": "string" },
+        "repliedByName": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "studentName", "courseId", "courseTitle", "subject", "question", "replyText", "repliedByName", "status", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Academy-wide notification or batch announcement.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "audience": { "type": "string", "enum": ["all", "students", "teachers"] },
+        "priority": { "type": "string", "enum": ["normal", "important"] },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "audience", "priority", "authorId", "authorName", "published", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" } },
+    "/users/{userId}/cart/{courseId}": { "schema": { "$ref": "#/entities/CartItem" } },
+    "/users/{userId}/wishlist/{courseId}": { "schema": { "$ref": "#/entities/WishlistItem" } },
+    "/users/{userId}/video_progress/{lessonId}": { "schema": { "$ref": "#/entities/VideoProgress" } },
+    "/users/{userId}/fcm_tokens/{tokenId}": { "schema": { "$ref": "#/entities/FcmTokenRecord" } },
+    "/users/{userId}/enrollments/{courseId}": { "schema": { "$ref": "#/entities/Enrollment" } },
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/RoleGrant" } },
+    "/teachers/{teacherUid}": { "schema": { "$ref": "#/entities/RoleGrant" } },
+    "/teacher_requests/{requestId}": { "schema": { "$ref": "#/entities/TeacherRequest" } },
+    "/courses/{courseId}": { "schema": { "$ref": "#/entities/Course" } },
+    "/courses/{courseId}/lessons/{lessonId}": { "schema": { "$ref": "#/entities/CourseLesson" } },
+    "/bundles/{bundleId}": { "schema": { "$ref": "#/entities/CourseBundle" } },
+    "/coupons/{couponCode}": { "schema": { "$ref": "#/entities/CouponCode" } },
+    "/live_classes/{liveClassId}": { "schema": { "$ref": "#/entities/LiveClass" } },
+    "/live_classes/{liveClassId}/attendance/{userId}": { "schema": { "$ref": "#/entities/LiveAttendance" } },
+    "/tests/{testId}": { "schema": { "$ref": "#/entities/OnlineTest" } },
+    "/tests/{testId}/questions/{questionId}": { "schema": { "$ref": "#/entities/TestQuestion" } },
+    "/assignments/{assignmentId}": { "schema": { "$ref": "#/entities/Assignment" } },
+    "/assignments/{assignmentId}/submissions/{studentUid}": { "schema": { "$ref": "#/entities/AssignmentSubmission" } },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/PurchaseOrder" } },
+    "/refund_requests/{refundId}": { "schema": { "$ref": "#/entities/RefundRequest" } },
+    "/integration_configs/{providerId}": { "schema": { "$ref": "#/entities/IntegrationConfig" } },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" } },
+    "/error_logs/{logId}": { "schema": { "$ref": "#/entities/ErrorLog" } },
+    "/test_attempts/{attemptId}": { "schema": { "$ref": "#/entities/TestAttempt" } },
+    "/rankings/{rankingId}": { "schema": { "$ref": "#/entities/StudentRanking" } },
+    "/doubts/{doubtId}": { "schema": { "$ref": "#/entities/DoubtTicket" } },
+    "/announcements/{announcementId}": { "schema": { "$ref": "#/entities/Announcement" } }
+  }
+}

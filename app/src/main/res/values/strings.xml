@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">AIM CLASSES AND LIBRARY</string>
+    <string name="brand_full_name">AIM CLASSES AND LIBRARY</string>
+    <string name="brand_tagline">Empowering Future Toppers • Live &amp; Library</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="student_portal">Student Portal</string>
+    <string name="teacher_portal">Teacher Login</string>
+    <string name="super_admin_portal">Super Admin</string>
+</resources>
